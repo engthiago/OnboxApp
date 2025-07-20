@@ -236,7 +236,7 @@ namespace ONBOXAppl
             btnCreateTopoFromPointCloud.SetContextualHelp(new ContextualHelp(ContextualHelpType.Url, Properties.HelpLinks.btnCreateTopoFromPointCloud));
             //PushButton btnCreateTopoFromDwgMarks = panelTopo.AddItem(new PushButtonData("  Topografia por CAD planimétrico  ", "  Topografia por \n  planimetria  ", dll, "ONBOXAppl.TopoFromDwgMarks")) as PushButton;
 
-#if !R2024
+#if !REVIT2024UP
             PushButton btnTopoSlope = panelTopo.AddItem(new PushButtonData(Properties.RibbonLanguage.Topography_SlopeByPads, Properties.RibbonLanguage.Topography_SlopeByPads.Replace("\\n", "\n"), dll, "ONBOXAppl.TopoSlopes")) as PushButton;
             btnTopoSlope.SetContextualHelp(new ContextualHelp(ContextualHelpType.Url, Properties.HelpLinks.btnTopoSlope));
 #else
@@ -267,51 +267,51 @@ namespace ONBOXAppl
             PushButton btnRenumberColumnsSelect = sptRenumberColumns.AddPushButton(new PushButtonData(Properties.RibbonLanguage.RenumberElements_SelectColumns, Properties.RibbonLanguage.RenumberElements_SelectColumns.Replace("\\n", "\n"), dll, "ONBOXAppl.RenumberColumnsSelection")) as PushButton;
             btnRenumberColumnsSelect.SetContextualHelp(new ContextualHelp(ContextualHelpType.Url, Properties.HelpLinks.btnRenumberColumnsSelect));
 
-            BitmapImage grid32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberGrid32.png", UriKind.Absolute));
-            BitmapImage grid16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberGrid16.png", UriKind.Absolute));
-            BitmapImage parking32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberParking32.png", UriKind.Absolute));
-            BitmapImage parking16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberParking16.png", UriKind.Absolute));
-            BitmapImage parkingDelete16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberDeleteParking16.png", UriKind.Absolute));
-            BitmapImage parkingDelete32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberDeleteParking32.png", UriKind.Absolute));
-            BitmapImage parkingBlock16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberBlockParking16.png", UriKind.Absolute));
-            BitmapImage parkingBlock32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberBlockParking32.png", UriKind.Absolute));
-            BitmapImage beams32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberBeams32.png", UriKind.Absolute));
-            BitmapImage beams16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberBeams16.png", UriKind.Absolute));
-            BitmapImage Column16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenumberColumns16.png", UriKind.Absolute));
-            BitmapImage Column32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenameColumns32.png", UriKind.Absolute));
-            BitmapImage Column16Select = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenameColumns16.png", UriKind.Absolute));
-            BitmapImage Column32Select = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnRenameColumns32Select.png", UriKind.Absolute));
-            BitmapImage BeamsFromBuilding16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnBeamsFromBuilding16.png", UriKind.Absolute));
-            BitmapImage BeamsFromBuilding32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnBeamsFromBuilding32.png", UriKind.Absolute));
-            BitmapImage createBeam16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnWallsToBeams16.png", UriKind.Absolute));
-            BitmapImage createBeam32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnWallsToBeamsCreate32.png", UriKind.Absolute));
-            BitmapImage createUpdate32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnWallsToBeamsUpdate32.png", UriKind.Absolute));
-            BitmapImage createBeamsFromColumns16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnColumnsToBeams16.png", UriKind.Absolute));
-            BitmapImage createBeamsFromColumns32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnColumnsToBeams32.png", UriKind.Absolute));
-            BitmapImage ColumnsFromDwg16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnColumnsFromDWG16.png", UriKind.Absolute));
-            BitmapImage ColumnsFromDwg32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnColumnsFromDWG32.png", UriKind.Absolute));
-            BitmapImage ElementsCopy16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnBeamsCopyLevels16.png", UriKind.Absolute));
-            BitmapImage ElementsCopy32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnBeamsCopyLevels.png", UriKind.Absolute));
-            BitmapImage ElementsJoin16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnJoinMultiple16.png", UriKind.Absolute));
-            BitmapImage ElementsJoin32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnJoinMultiple.png", UriKind.Absolute));
-            BitmapImage ElementsSelectJoin16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnJoinSelectMultiple16.png", UriKind.Absolute));
-            BitmapImage ElementsSelectJoin32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnJoinSelectMultiple.png", UriKind.Absolute));
-            BitmapImage TopoFromPointCloud16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnTopoFromPointCloud16.png", UriKind.Absolute));
-            BitmapImage TopoFromPointCloud32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnTopoFromPointCloud32.png", UriKind.Absolute));
-            BitmapImage TopoFromDWG16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnTopoFromDWG16.png", UriKind.Absolute));
-            BitmapImage TopoFromDWG32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnTopoFromDWG.png", UriKind.Absolute));
-            BitmapImage TopoSlope16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnTopoSlope16.png", UriKind.Absolute));
-            BitmapImage TopoSlope32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnTopoSlope.png", UriKind.Absolute));
-            BitmapImage ONBOX32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/onBox32.png", UriKind.Absolute));
-            BitmapImage ONBOX16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/onBox16.png", UriKind.Absolute));
-            BitmapImage INFO32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnInfo32.png", UriKind.Absolute));
-            BitmapImage INFO16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnInfo16.png", UriKind.Absolute));
-            BitmapImage privacy32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/privacy32.png", UriKind.Absolute));
-            BitmapImage privacy16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/privacy16.png", UriKind.Absolute));
-            //BitmapImage ProjectExamples16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnProjectExamplesFolder16.png", UriKind.Absolute));
-            //BitmapImage ProjectExamples32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnProjectExamplesFolder.png", UriKind.Absolute));
-            BitmapImage Package16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnPackage16.png", UriKind.Absolute));
-            BitmapImage Package32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/Resources/btnPackage32.png", UriKind.Absolute));
+            BitmapImage grid32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberGrid32.png", UriKind.Absolute));
+            BitmapImage grid16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberGrid16.png", UriKind.Absolute));
+            BitmapImage parking32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberParking32.png", UriKind.Absolute));
+            BitmapImage parking16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberParking16.png", UriKind.Absolute));
+            BitmapImage parkingDelete16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberDeleteParking16.png", UriKind.Absolute));
+            BitmapImage parkingDelete32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberDeleteParking32.png", UriKind.Absolute));
+            BitmapImage parkingBlock16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberBlockParking16.png", UriKind.Absolute));
+            BitmapImage parkingBlock32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberBlockParking32.png", UriKind.Absolute));
+            BitmapImage beams32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberBeams32.png", UriKind.Absolute));
+            BitmapImage beams16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberBeams16.png", UriKind.Absolute));
+            BitmapImage Column16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenumberColumns16.png", UriKind.Absolute));
+            BitmapImage Column32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenameColumns32.png", UriKind.Absolute));
+            BitmapImage Column16Select = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenameColumns16.png", UriKind.Absolute));
+            BitmapImage Column32Select = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnRenameColumns32Select.png", UriKind.Absolute));
+            BitmapImage BeamsFromBuilding16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnBeamsFromBuilding16.png", UriKind.Absolute));
+            BitmapImage BeamsFromBuilding32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnBeamsFromBuilding32.png", UriKind.Absolute));
+            BitmapImage createBeam16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnWallsToBeams16.png", UriKind.Absolute));
+            BitmapImage createBeam32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnWallsToBeamsCreate32.png", UriKind.Absolute));
+            BitmapImage createUpdate32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnWallsToBeamsUpdate32.png", UriKind.Absolute));
+            BitmapImage createBeamsFromColumns16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnColumnsToBeams16.png", UriKind.Absolute));
+            BitmapImage createBeamsFromColumns32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnColumnsToBeams32.png", UriKind.Absolute));
+            BitmapImage ColumnsFromDwg16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnColumnsFromDWG16.png", UriKind.Absolute));
+            BitmapImage ColumnsFromDwg32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnColumnsFromDWG32.png", UriKind.Absolute));
+            BitmapImage ElementsCopy16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnBeamsCopyLevels16.png", UriKind.Absolute));
+            BitmapImage ElementsCopy32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnBeamsCopyLevels.png", UriKind.Absolute));
+            BitmapImage ElementsJoin16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnJoinMultiple16.png", UriKind.Absolute));
+            BitmapImage ElementsJoin32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnJoinMultiple.png", UriKind.Absolute));
+            BitmapImage ElementsSelectJoin16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnJoinSelectMultiple16.png", UriKind.Absolute));
+            BitmapImage ElementsSelectJoin32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnJoinSelectMultiple.png", UriKind.Absolute));
+            BitmapImage TopoFromPointCloud16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnTopoFromPointCloud16.png", UriKind.Absolute));
+            BitmapImage TopoFromPointCloud32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnTopoFromPointCloud32.png", UriKind.Absolute));
+            BitmapImage TopoFromDWG16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnTopoFromDWG16.png", UriKind.Absolute));
+            BitmapImage TopoFromDWG32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnTopoFromDWG.png", UriKind.Absolute));
+            BitmapImage TopoSlope16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnTopoSlope16.png", UriKind.Absolute));
+            BitmapImage TopoSlope32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnTopoSlope.png", UriKind.Absolute));
+            BitmapImage ONBOX32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/onBox32.png", UriKind.Absolute));
+            BitmapImage ONBOX16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/onBox16.png", UriKind.Absolute));
+            BitmapImage INFO32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnInfo32.png", UriKind.Absolute));
+            BitmapImage INFO16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnInfo16.png", UriKind.Absolute));
+            BitmapImage privacy32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/privacy32.png", UriKind.Absolute));
+            BitmapImage privacy16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/privacy16.png", UriKind.Absolute));
+            //BitmapImage ProjectExamples16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnProjectExamplesFolder16.png", UriKind.Absolute));
+            //BitmapImage ProjectExamples32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnProjectExamplesFolder.png", UriKind.Absolute));
+            BitmapImage Package16 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnPackage16.png", UriKind.Absolute));
+            BitmapImage Package32 = new BitmapImage(new Uri("pack://application:,,,/ONBOXAppl;component/ResourcesWPF/btnPackage32.png", UriKind.Absolute));
 
             btnRenumberGrids.LargeImage = grid32;
             btnRenumberGrids.Image = grid16;
@@ -383,7 +383,7 @@ namespace ONBOXAppl
             //btnCreateTopoFromDwgMarks.Image = TopoFromDWG16;
             //btnCreateTopoFromDwgMarks.LargeImage = TopoFromDWG32;
 
-#if !R2024
+#if !REVIT2024UP
             btnTopoSlope.ToolTip = Properties.RibbonLanguage.Topography_SlopeByPads_ToolTip;
             btnTopoSlope.LongDescription = Properties.RibbonLanguage.Topography_SlopeByPads_Descrip;
 #else
@@ -478,8 +478,47 @@ namespace ONBOXAppl
                     }
                 }
             }
-            
         }
+
+        // AG //
+
+        private BitmapImage LoadImage(string resourceName)
+        {
+            try
+            {
+                var bitmap = Properties.Resources.ResourceManager.GetObject(resourceName) as System.Drawing.Bitmap;
+                if (bitmap == null)
+                    throw new FileNotFoundException($"Resource '{resourceName}' not found in Properties.Resources.");
+
+                using (var memoryStream = new MemoryStream())
+                {
+                    bitmap.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Png);
+                    memoryStream.Position = 0;
+                    var bitmapImage = new BitmapImage();
+                    bitmapImage.BeginInit();
+                    bitmapImage.StreamSource = memoryStream;
+                    bitmapImage.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmapImage.EndInit();
+                    bitmapImage.Freeze(); // Optional: Makes it thread-safe
+                    return bitmapImage;
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show($"Failed to load resource '{resourceName}': {ex.Message}\nStackTrace: {ex.StackTrace}");
+                // Use IndexOf with StringComparison for case-insensitive search
+                var assembly = Assembly.GetExecutingAssembly();
+                string[] resources = assembly.GetManifestResourceNames();
+                string matchingResource = resources.FirstOrDefault(r => r.IndexOf(resourceName, StringComparison.OrdinalIgnoreCase) >= 0);
+                if (matchingResource != null)
+                {
+                    System.Windows.MessageBox.Show($"Possible match found: {matchingResource}");
+                }
+                return null;
+            }
+        }
+
+        // AG // 
     }
 
     class ButtonAvailableOnProjectEnv : IExternalCommandAvailability

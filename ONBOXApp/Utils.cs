@@ -4,6 +4,7 @@ using Autodesk.Revit.UI;
 using System.Collections.Generic;
 using System.Linq;
 using ONBOXAppl;
+using System.Diagnostics;
 
 namespace Utils
 {
@@ -670,7 +671,7 @@ namespace Utils
                         maxDistBetweenSupport = currentDistance;
                     }
                 }
-                return true; 
+                return true;
             }
 
             return false;
@@ -846,7 +847,7 @@ namespace Utils
             {
                 Level currentLevel = currentElement as Level;
                 string currentLevelName = currentLevel.Name;
-                int currentLevelId = currentLevel.Id.IntegerValue;
+                int currentLevelId = currentLevel.Id.Ext_IntValue();
                 LevelInfo currentLevelInformation = new LevelInfo();
                 currentLevelInformation.levelName = currentLevelName;
                 currentLevelInformation.levelId = currentLevelId;
@@ -867,7 +868,7 @@ namespace Utils
             {
                 Level currentLevel = currentElement as Level;
                 string currentLevelName = currentLevel.Name;
-                int currentLevelId = currentLevel.Id.IntegerValue;
+                int currentLevelId = currentLevel.Id.Ext_IntValue();
                 LevelInfo currentLevelInformation = new LevelInfo();
                 currentLevelInformation.levelName = currentLevelName;
                 currentLevelInformation.levelId = currentLevelId;
@@ -951,7 +952,7 @@ namespace Utils
             foreach (Family currentElem in allColumnFamiliesFilt)
             {
                 string currentFamilyName = (currentElem as Family).Name;
-                int currentFamilyID = currentElem.Id.IntegerValue;
+                int currentFamilyID = currentElem.Id.Ext_IntValue();
                 System.Drawing.Bitmap currentFirstTypeBitmap = (targetDoc.GetElement(((currentElem as Family)
                     .GetFamilySymbolIds()).First()) as FamilySymbol).GetPreviewImage(new System.Drawing.Size(60, 60));
 
@@ -993,7 +994,7 @@ namespace Utils
             }
 
             return lastNumber;
-            
+
         }
     }
 
@@ -1077,5 +1078,73 @@ namespace Utils
 
             return resolvedInt;
         }
+    }
+
+    // AG START
+
+    // Static class to open URLs in the default web browser
+    static class UrlOpener
+    {
+        public static void Open(string url)
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var u))
+                u = new Uri("http://" + url.Trim());
+
+            try
+            {
+                // Fast path: works in most contexts
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = u.AbsoluteUri,
+                    UseShellExecute = true
+                });
+            }
+            catch
+            {
+                // Shell-resolved fallback: always asks Windows for the default handler
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = "cmd",
+                    Arguments = $"/c start \"\" \"{u.AbsoluteUri}\"",
+                    CreateNoWindow = true,
+                    UseShellExecute = false
+                });
+            }
+        }
+    }
+
+    static class AG_Extensions
+    {
+        public static int Ext_IntValue(this ElementId id)
+        {
+#if REVIT2024UP
+            return (int)id.Value;
+#else
+            return id.IntegerValue;
+#endif
+        }
+
+        public static ElementId Ext_UniversalElemID(this int value)
+        {
+#if REVIT2024UP
+            return new ElementId((long)value);
+#else
+            return new ElementId(value);
+#endif
+        }
+
+        public static void Ext_AddPoint(this SlabShapeEditor sse, XYZ p)
+        {
+#if REVIT2025UP
+            // Find out why this is not hitting in 2026
+            //TaskDialog.Show("25+", "25+");
+            sse.Enable();
+            sse.AddPoints(new List<XYZ> { p });
+#else
+            //TaskDialog.Show("24-", "24-");
+            sse.DrawPoint(p);
+#endif
+        }
+
     }
 }

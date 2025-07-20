@@ -1,8 +1,61 @@
+# OnBoxApp 1.1.6.0 (Fork L-BIM-T-01)
+- [Click here to download the installation file. (Last updated September 9, 2025)](https://github.com/LetsBIMtogether/OnboxApp/releases/download/v1.1.6.0-L-BIM-T-01/OnboxApp_Install_1160LBIMT01.zip)
+---
+![](https://raw.githubusercontent.com/engthiago/OnboxApp/master/Ribbon.png)
+## GitHub Fork Progress Narrative:
+
+- Revit 2025 & 2026 support added
+	- (Revit 2019 - 2026 supported)
+
+- Converted .csproj to SDK style project:
+	- Can not get =< 2024 Debug One to work.
+
+- Revit 2026+ TopoSolidSlopeCommand.cs & TopoSlopesUI.xaml:
+	- Doesn't work...
+ 	- (Slope Grading by Floor button)
+
+- Revit 2025+ BeamsFromColumns.cs & BeamsFromColumnsUI.xaml:
+	- Temporary downgrade TD01, only one beam at a time.
+	- Chain checkbox greyed out.
+ 	- (Beams From Clumns button)
+
+- Not Tested/Started:
+	- ColumnsFromDwg (Columns From CAD)
+	- RevitZip (Package Project)
+	- (Likely don't work in Revit 2025+)
+
+- Other miscellaneous to do items:
+	- Consolidate duplicate resources
+	- VS MSBuild Debug & Clean 
+
+- This fork's repository:
+https://github.com/LetsBIMtogether/OnboxApp
+
+- Original repository:
+https://github.com/engthiago/OnboxApp
+
+## Go to [www.LetsBIMtogether.com](https://letsbimtogether.com/ "www.LetsBIMtogether.com") for:
+
+- AutoLisps routines for AutoCAD software
+
+- Revit/CAD Tips & Tricks YouTube channel
+
+- Plugins & scripts for Revit software
+
+- Autodesk Appstore page
+
+- LinkedIn
+
+- GitHub
+
+- Blog
+<br/><br/>
+---
+<br/>
+
 ![](https://raw.githubusercontent.com/engthiago/OnboxApp/master/onBox120.png)
 # OnboxApp
 ----
-![](https://raw.githubusercontent.com/engthiago/OnboxApp/master/Ribbon.png)
-
 English
 ----
 
@@ -14,10 +67,6 @@ If you are a developer, feel free to branch the repository and send pull request
 
 Official Documentation: https://onboxapp-onbox.gitbook.io/onboxapp/
 
-Download Executable: https://apps.autodesk.com/RVT/en/Detail/Index?id=7481675320348789487&appLang=en&os=Win64
-
-Follow me on linkedin: https://www.linkedin.com/in/thiago-almeida-034a2931/
-
 Portuguese - Brazilian
 ----
 
@@ -28,10 +77,6 @@ Originalmente criado em 2014 como uma coleção de macros para melhorar e aceler
 Se voce é um desenvolvedor, sinta-se livre para dar um branch no repositório e me enviar pull requests.
 
 Documentação Oficial: https://onbox-pt.gitbook.io/onboxapp/
-
-Download do App: https://apps.autodesk.com/RVT/en/Detail/Index?id=7481675320348789487&appLang=en&os=Win64
-
-Me siga no linkedin: https://www.linkedin.com/in/thiago-almeida-034a2931/
 
 Agradecimento ao pessoal da Studio Ideia por traduzir a documentação para o português:
 ![](https://raw.githubusercontent.com/engthiago/OnboxApp/master/logo-studio-ideia.png)

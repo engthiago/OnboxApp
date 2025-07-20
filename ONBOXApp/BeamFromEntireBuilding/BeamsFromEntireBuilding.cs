@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.UI.Selection;
+using Utils;
 
 namespace ONBOXAppl
 {
@@ -40,7 +41,7 @@ namespace ONBOXAppl
                 }
 
                 FamilyWithImage currentFamilyWithImage = currentUI.CurrentFamilyWithImage;
-                Family currentFamily = doc.GetElement(new ElementId(currentFamilyWithImage.FamilyID)) as Family;
+                Family currentFamily = doc.GetElement(currentFamilyWithImage.FamilyID.Ext_UniversalElemID()) as Family;
                 //for now we will set the symbol for the first beam of that family
                 //later on we will duplicate it and check if it exist or not
                 ElementId fsID = currentFamily.GetFamilySymbolIds().First();
@@ -69,7 +70,7 @@ namespace ONBOXAppl
                 }
                 else
                 {
-                    RevitLinkInstance rvtInstance = doc.GetElement(new ElementId(currentUI.SelectedRevitLinkInfo.Id)) as RevitLinkInstance;
+                    RevitLinkInstance rvtInstance = doc.GetElement(currentUI.SelectedRevitLinkInfo.Id.Ext_UniversalElemID()) as RevitLinkInstance;
                     currentDoc = rvtInstance.GetLinkDocument();
                     linkedInstanceTransf = rvtInstance.GetTotalTransform();
                     linkedInstanceID = currentUI.SelectedRevitLinkInfo.Id;
@@ -122,7 +123,7 @@ namespace ONBOXAppl
                         if (!currentLevelInfo.willBeNumbered)
                             continue;
 
-                        Level currentLevel = currentDoc.GetElement(new ElementId(currentLevelInfo.levelId)) as Level;
+                        Level currentLevel = currentDoc.GetElement(currentLevelInfo.levelId.Ext_UniversalElemID()) as Level;
 
                         XYZ minPoint = new XYZ(-9999, -9999, currentLevel.ProjectElevation - 0.1);
                         XYZ maxPoint = new XYZ(9999, 9999, currentLevel.ProjectElevation + 0.1);
@@ -348,7 +349,7 @@ namespace ONBOXAppl
 
             if (isLinked)
             {
-                RevitLinkInstance rvtInstance = doc.GetElement(new ElementId(linkedInstanceID)) as RevitLinkInstance;
+                RevitLinkInstance rvtInstance = doc.GetElement(linkedInstanceID.Ext_UniversalElemID()) as RevitLinkInstance;
                 Transform linkedInstanceTransf = rvtInstance.GetTotalTransform();
                 currentTargetDoc = rvtInstance.GetLinkDocument();
                 allLevelInfo = Utils.GetInformation.GetAllLevelsInfo(currentTargetDoc);
