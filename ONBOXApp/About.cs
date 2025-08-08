@@ -6,19 +6,41 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 using System.Xml;
+using System.Diagnostics;
+using Utils;
 
 namespace ONBOXAppl
 {
     [Transaction(TransactionMode.Manual)]
     class SiteONBOX : IExternalCommand
     {
+
+
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            System.Diagnostics.Process.Start("http://www.onboxdesign.com.br/");
+            UrlOpener.Open("http://www.onboxdesign.com.br/");
+
+            /*
+            #if REVIT2025UP
+
+                            var startInfo = new ProcessStartInfo {
+                                FileName = "http://www.onboxdesign.com.br/",
+                                UseShellExecute = true
+                            };
+                            Process.Start(startInfo);
+
+            #else
+
+                        System.Diagnostics.Process.Start("http://www.onboxdesign.com.br/");
+
+            #endif
+            */
+
             return Result.Succeeded;
         }
     }
