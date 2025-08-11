@@ -7,6 +7,7 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using Autodesk.Revit.Attributes;
 using Autodesk.Revit.UI.Selection;
+using Utils;
 
 namespace ONBOXAppl
 {
@@ -37,7 +38,7 @@ namespace ONBOXAppl
 
         public bool AllowElement(Element elem)
         {
-            if (elem.Category.Id.IntegerValue == BuiltInCategory.OST_StructuralColumns.GetHashCode())
+            if (elem.Category.Id.Ext_IntValue() == BuiltInCategory.OST_StructuralColumns.GetHashCode())
             {
                 return true;
             }
@@ -150,7 +151,7 @@ namespace ONBOXAppl
                     {
                         FamilyInstance currentSelection = doc.GetElement(sel.PickObject(ObjectType.Element, new ColumnAndBeamSelectionFilter(createdBeam), Properties.Messages.BeamsFromColumns_SelectFirstColumnOrBeam)) as FamilyInstance;
 
-                        if (currentSelection.Category.Id.IntegerValue == BuiltInCategory.OST_StructuralColumns.GetHashCode())
+                        if (currentSelection.Category.Id.Ext_IntValue() == BuiltInCategory.OST_StructuralColumns.GetHashCode())
                         {
                             if (currentUI.IsChain() == false || lastSelectedColumn == null)
                             {
@@ -297,7 +298,7 @@ namespace ONBOXAppl
                 FamilySymbol BeamTypeFromFamilySymbol = null;
 
                 IList<FamilySymbol> ListBeamTypesFromFamilySymbol = new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_StructuralFraming)
-                    .WhereElementIsElementType().Cast<FamilySymbol>().Where(t => t.Family.Id.IntegerValue == currentUI.selectedBeamFamilyID).ToList();
+                    .WhereElementIsElementType().Cast<FamilySymbol>().Where(t => t.Family.Id.Ext_IntValue() == currentUI.selectedBeamFamilyID).ToList();
 
                 if (ListBeamTypesFromFamilySymbol.Count > 0)
                     BeamTypeFromFamilySymbol = ListBeamTypesFromFamilySymbol.FirstOrDefault();
@@ -384,7 +385,7 @@ namespace ONBOXAppl
                     t.Start();
 
                     string newTypeName = Math.Round(Utils.ConvertM.feetToCm(beamWidth)).ToString() + " x " + Math.Round(Utils.ConvertM.feetToCm(beamHeigth)).ToString() + "cm";
-                    Family targetFamily = doc.GetElement(new ElementId(currentUI.selectedBeamFamilyID)) as Family;
+                    Family targetFamily = doc.GetElement(currentUI.selectedBeamFamilyID.Ext_UniversalElemID()) as Family;
 
                     bool TypeAlreadyCreated = Utils.FindElements.CheckTypeForDuplicate(newTypeName, targetFamily, doc);
 
@@ -624,7 +625,7 @@ namespace ONBOXAppl
             foreach (Family currentElem in allColumnFamiliesFilt)
             {
                 string currentFamilyName = (currentElem as Family).Name;
-                int currentFamilyID = currentElem.Id.IntegerValue;
+                int currentFamilyID = currentElem.Id.Ext_IntValue();
                 System.Drawing.Bitmap currentFirstTypeBitmap = (uidoc.Document.GetElement(((currentElem as Family)
                     .GetFamilySymbolIds()).First()) as FamilySymbol).GetPreviewImage(new System.Drawing.Size(60, 60));
 

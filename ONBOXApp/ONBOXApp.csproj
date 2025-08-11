@@ -4,10 +4,12 @@
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	</PropertyGroup>
 	
+	<!--
 	<PropertyGroup>
 		<NoWarn>$(NoWarn);CS1591;CS8019;CS0618;CS0168;CS0219</NoWarn>
 		<WarningsAsMessages>$(WarningsAsMessages);*</WarningsAsMessages>
 	</PropertyGroup>
+	-->
 	
 	<PropertyGroup>
 		<Configurations>Debug;Debug One;Release</Configurations>
@@ -41,7 +43,7 @@
 	</PropertyGroup>
 	
 	<PropertyGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
-		<RevitVersion>2025</RevitVersion>
+		<RevitVersion>2026</RevitVersion>
 		<UseWPF>true</UseWPF>
 		<OutputPath>..\bin\$(Configuration)\$(RevitVersion)</OutputPath>
 	</PropertyGroup>
@@ -727,8 +729,8 @@
 		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=$(Configuration);TargetFramework=net48;RevitVersion=2023" />
 	</Target>
 
-	<Target Name="Build2026" AfterTargets="DispatchToInnerBuilds">
-		<Message Importance="high" Text="*** Running post-dispatch build for Revit 2026 ***" />
-		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=$(Configuration);TargetFramework=net8.0-windows;RevitVersion=2026" />
+	<Target Name="Build2025" AfterTargets="DispatchToInnerBuilds">
+		<Message Importance="high" Text="*** Running post-dispatch build for Revit 2025 ***" />
+		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=$(Configuration);TargetFramework=net8.0-windows;RevitVersion=2025" />
 	</Target>
 </Project>

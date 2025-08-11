@@ -671,7 +671,7 @@ namespace Utils
                         maxDistBetweenSupport = currentDistance;
                     }
                 }
-                return true; 
+                return true;
             }
 
             return false;
@@ -847,7 +847,7 @@ namespace Utils
             {
                 Level currentLevel = currentElement as Level;
                 string currentLevelName = currentLevel.Name;
-                int currentLevelId = currentLevel.Id.IntegerValue;
+                int currentLevelId = currentLevel.Id.Ext_IntValue();
                 LevelInfo currentLevelInformation = new LevelInfo();
                 currentLevelInformation.levelName = currentLevelName;
                 currentLevelInformation.levelId = currentLevelId;
@@ -868,7 +868,7 @@ namespace Utils
             {
                 Level currentLevel = currentElement as Level;
                 string currentLevelName = currentLevel.Name;
-                int currentLevelId = currentLevel.Id.IntegerValue;
+                int currentLevelId = currentLevel.Id.Ext_IntValue();
                 LevelInfo currentLevelInformation = new LevelInfo();
                 currentLevelInformation.levelName = currentLevelName;
                 currentLevelInformation.levelId = currentLevelId;
@@ -952,7 +952,7 @@ namespace Utils
             foreach (Family currentElem in allColumnFamiliesFilt)
             {
                 string currentFamilyName = (currentElem as Family).Name;
-                int currentFamilyID = currentElem.Id.IntegerValue;
+                int currentFamilyID = currentElem.Id.Ext_IntValue();
                 System.Drawing.Bitmap currentFirstTypeBitmap = (targetDoc.GetElement(((currentElem as Family)
                     .GetFamilySymbolIds()).First()) as FamilySymbol).GetPreviewImage(new System.Drawing.Size(60, 60));
 
@@ -994,7 +994,7 @@ namespace Utils
             }
 
             return lastNumber;
-            
+
         }
     }
 
@@ -1111,5 +1111,31 @@ namespace Utils
                 });
             }
         }
+    }
+
+    static class AG_Extensions
+    {
+        public static int Ext_IntValue(this ElementId id)
+        {
+#if REVIT2024UP
+            return (int)id.Value;
+#else
+            return id.IntegerValue;
+#endif
+        }
+
+        public static ElementId Ext_UniversalElemID(this int value)
+        {
+#if REVIT2024UP
+            return new ElementId((long)value);
+#else
+            return new ElementId(value);
+#endif
+        }
+
+
+
+
+
     }
 }

@@ -7,6 +7,7 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using Autodesk.Revit.Attributes;
 using Autodesk.Revit.UI.Selection;
+using Utils;
 
 namespace ONBOXAppl
 {
@@ -15,7 +16,7 @@ namespace ONBOXAppl
 
         public bool AllowElement(Element elem)
         {
-            if (elem.Category.Id.IntegerValue.ToString() == BuiltInCategory.OST_StructuralFraming.GetHashCode().ToString())
+            if (elem.Category.Id.Ext_IntValue().ToString() == BuiltInCategory.OST_StructuralFraming.GetHashCode().ToString())
             {
                 return true;
             }
@@ -130,7 +131,7 @@ namespace ONBOXAppl
 
                         #endregion
 
-                        Family currentFamily = doc.GetElement(new ElementId(currentUI.SelectedBeamFamilyID)) as Family;
+                        Family currentFamily = doc.GetElement(currentUI.SelectedBeamFamilyID.Ext_UniversalElemID()) as Family;
                         FamilySymbol currentFamilySymbol = doc.GetElement(currentFamily.GetFamilySymbolIds().First()) as FamilySymbol;
                         if (currentFamilySymbol == null)
                             throw new Exception("Erro na separação do tipo de família.");
@@ -305,7 +306,7 @@ namespace ONBOXAppl
             foreach (Family currentElem in allColumnFamiliesFilt)
             {
                 string currentFamilyName = (currentElem as Family).Name;
-                int currentFamilyID = currentElem.Id.IntegerValue;
+                int currentFamilyID = currentElem.Id.Ext_IntValue();
                 System.Drawing.Bitmap currentFirstTypeBitmap = (uidoc.Document.GetElement(((currentElem as Family)
                     .GetFamilySymbolIds()).First()) as FamilySymbol).GetPreviewImage(new System.Drawing.Size(60, 60));
 
