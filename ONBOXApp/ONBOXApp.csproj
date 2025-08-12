@@ -4,6 +4,7 @@
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	</PropertyGroup>
 	
+	<!-- Disable warnings -->
 	<!--
 	<PropertyGroup>
 		<NoWarn>$(NoWarn);CS1591;CS8019;CS0618;CS0168;CS0219</NoWarn>
@@ -11,6 +12,20 @@
 	</PropertyGroup>
 	-->
 	
+	<!-- Disable editorconfig -->
+	<!--	
+	<PropertyGroup>
+		<GenerateMSBuildEditorConfigFile>false</GenerateMSBuildEditorConfigFile>
+	</PropertyGroup>
+	-->
+
+	<!-- Per TF intermediate paths (avoids two targets writing the same file) -->
+	<PropertyGroup>
+		<IntermediateOutputPath>obj\$(Configuration)\$(TargetFramework)\</IntermediateOutputPath>
+		<AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>true</AppendRuntimeIdentifierToOutputPath>
+	</PropertyGroup>
+
 	<PropertyGroup>
 		<Configurations>Debug;Debug One;Release</Configurations>
 		<Platforms>x64</Platforms>
@@ -26,12 +41,21 @@
 		
 		<PlatformTarget>x64</PlatformTarget>
 		<ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
-		<DebugEngines>{351668CC-8477-4fbf-BFE3-5F1006E4DB1F}</DebugEngines>
 		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
 		<EnableDefaultItems>false</EnableDefaultItems>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<OutputPath>..\bin\$(Configuration)\$(RevitVersion)</OutputPath>
 		<BuildInParallel>false</BuildInParallel>
+	</PropertyGroup>
+
+	<!-- Only for .NET Framework targets -->
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net47' or '$(TargetFramework)' == 'net48'">
+		<DebugEngines>{351668CC-8477-4fbf-BFE3-5F1006E4DB1F}</DebugEngines>
+	</PropertyGroup>
+
+	<!-- CoreCLR targets: don't force a Desktop CLR engine -->
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+		<UseManagedCoreDebugger>true</UseManagedCoreDebugger>
 	</PropertyGroup>
 	
 	<!-- Map Revit versions to .NET frameworks -->
@@ -39,7 +63,6 @@
 	<PropertyGroup Condition="'$(TargetFramework)' == 'net47'">
 		<RevitVersion>2019</RevitVersion>
 		<OutputPath>..\bin\$(Configuration)\$(RevitVersion)</OutputPath>
-		<!--<OutputPath>bin\$(Configuration)\$(RevitVersion)</OutputPath>-->
 	</PropertyGroup>
 	
 	<PropertyGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
@@ -50,7 +73,7 @@
 	
 	<!-- Debug One configuration targets net48 for a single Revit version (e.g., 2024) -->
 	<PropertyGroup Condition="'$(Configuration)' == 'Debug One'">
-		<TargetFrameworks>net47</TargetFrameworks>
+		<TargetFrameworks>net8.0-windows</TargetFrameworks>
 	</PropertyGroup>
 	
 	<!-- Debug-specific settings -->
@@ -679,11 +702,12 @@
 	<Target Name="CopyAddinsToAppData" AfterTargets="AfterBuild" Condition="$(Configuration.Contains('Debug'))">
 		<Message Importance="high" Text="Copying addin file into Revit Addins folder for Revit $(RevitVersion)" />
 		<ItemGroup>
-			<AddinFiles Include="$(OutputPath)\*.addin" />
-			<!--<OutputFiles Include="$(OutputPath)\*.dll;$(OutputPath)\*.pdb" />-->
+			<AddinFiles Include="ONBOXApp.addin" />
+			<OutputFiles Include="$(OutputPath)\*.dll;$(OutputPath)\*.pdb" />
 		</ItemGroup>
 		<MakeDir Directories="$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)\ONBOX" Condition="!Exists('$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)\ONBOX')" />
-		<Copy SourceFiles="@(AddinFiles);@(OutputFiles)" DestinationFolder="$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)\ONBOX" SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" Retries="3" RetryDelayMilliseconds="300" />
+		<Copy SourceFiles="@(AddinFiles);" DestinationFolder="$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)" SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" Retries="3" RetryDelayMilliseconds="300" />
+		<Copy SourceFiles="@(OutputFiles)" DestinationFolder="$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)\ONBOX" SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" Retries="3" RetryDelayMilliseconds="300" />
 	</Target>
 	
 	<!-- Post-build event for copying to bundle (Release) -->

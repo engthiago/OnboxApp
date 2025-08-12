@@ -1134,8 +1134,15 @@ namespace Utils
         }
 
 
-
-
+        public static void Ext_AddPoint(this SlabShapeEditor sse, XYZ p)
+        {
+#if REVIT2025UP
+            sse.Enable();
+            sse.AddPoints(new List<XYZ> { p });
+#else
+        sse.DrawPoint(p);
+#endif
+        }
 
     }
 }
