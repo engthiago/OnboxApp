@@ -13,20 +13,16 @@ namespace ONBOXAppl
 {
     class BeamSelectionFilter : ISelectionFilter
     {
-
         public bool AllowElement(Element elem)
         {
-            if (elem.Category.Id.Ext_IntValue().ToString() == BuiltInCategory.OST_StructuralFraming.GetHashCode().ToString())
-            {
-                return true;
-            }
-            return false;
+            if (elem == null || elem is ElementType)
+                return false;
+
+            var cat = elem.Category; // can be null now
+            return cat != null && cat.Id.Ext_IntValue() == (int)BuiltInCategory.OST_StructuralFraming;
         }
 
-        public bool AllowReference(Reference reference, XYZ position)
-        {
-            return false;
-        }
+        public bool AllowReference(Reference reference, XYZ position) => false;
     }
 
     class RequestBeamsUpdateHandler : IExternalEventHandler

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ONBOXAppl"
         xmlns:p="clr-namespace:ONBOXAppl.Properties"
-        Icon="/ONBOXAppl;component/Resources/onBox32.png"
+        Icon="pack://application:,,,/ONBOXAppl;component/ResourcesWPF/onBox32.png"
         mc:Ignorable="d"
         Title="{x:Static p:WindowLanguage.CreateTopoSurfacePointCloud_Title}" Width="345.923" ResizeMode="NoResize" SizeToContent="Height" Loaded="TopoFromPointsWindow_Loaded" WindowStartupLocation="CenterScreen">
 

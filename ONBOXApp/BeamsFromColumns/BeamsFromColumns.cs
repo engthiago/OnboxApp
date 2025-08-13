@@ -15,45 +15,33 @@ namespace ONBOXAppl
     {
         public bool AllowElement(Element elem)
         {
-            if (elem.Category.Id.ToString() == (BuiltInCategory.OST_StructuralColumns).GetHashCode().ToString())
-                return true;
-            return false;
+            if (elem == null || elem is ElementType) return false;
+
+            var cat = elem.Category; // can be null in 2025+
+            return cat != null && cat.Id.Ext_IntValue() == (int)BuiltInCategory.OST_StructuralColumns;
         }
 
-        public bool AllowReference(Reference reference, XYZ position)
-        {
-            return false;
-        }
+        public bool AllowReference(Reference reference, XYZ position) => false;
     }
-
 
     class ColumnAndBeamSelectionFilter : ISelectionFilter
     {
-        FamilyInstance currentBeam = null;
+        private readonly FamilyInstance _currentBeam;
 
-        public ColumnAndBeamSelectionFilter(FamilyInstance targetBeam)
-        {
-            currentBeam = targetBeam;
-        }
+        public ColumnAndBeamSelectionFilter(FamilyInstance targetBeam) => _currentBeam = targetBeam;
 
         public bool AllowElement(Element elem)
         {
-            if (elem.Category.Id.Ext_IntValue() == BuiltInCategory.OST_StructuralColumns.GetHashCode())
-            {
-                return true;
-            }
-            else if (elem.Id == currentBeam.Id)
-            {
-                return true;
-            }
+            if (elem == null || elem is ElementType) return false;
 
-            return false;
+            var cat = elem.Category; // can be null in 2025+
+            if (cat != null && cat.Id.Ext_IntValue() == (int)BuiltInCategory.OST_StructuralColumns)
+                return true;
+
+            return _currentBeam != null && elem.Id == _currentBeam.Id;
         }
 
-        public bool AllowReference(Reference reference, XYZ position)
-        {
-            return false;
-        }
+        public bool AllowReference(Reference reference, XYZ position) => false;
     }
 
     public class RequestBeamsFromColumnsHandler : IExternalEventHandler
@@ -147,11 +135,15 @@ namespace ONBOXAppl
                         return;
                     }
 
-                    if (createdBeam != null)
+                    if (createdBeam != null)    // Skipping this (Temporary downgrade TD01)
                     {
+                        // Temporary downgrade TD01
+                        return;
+                        // END OF Temporary downgrade
+
                         FamilyInstance currentSelection = doc.GetElement(sel.PickObject(ObjectType.Element, new ColumnAndBeamSelectionFilter(createdBeam), Properties.Messages.BeamsFromColumns_SelectFirstColumnOrBeam)) as FamilyInstance;
 
-                        if (currentSelection.Category.Id.Ext_IntValue() == BuiltInCategory.OST_StructuralColumns.GetHashCode())
+                        if (currentSelection.Category.Id.Ext_IntValue() == (int)BuiltInCategory.OST_StructuralColumns.GetHashCode())
                         {
                             if (currentUI.IsChain() == false || lastSelectedColumn == null)
                             {
@@ -167,9 +159,11 @@ namespace ONBOXAppl
                                 createdBeam = CreateBeam(ref firstColumn, ref secondColumn);
                                 lastSelectedColumn = doc.GetElement(secondColumn.Id) as FamilyInstance;
                             }
-                        }else
+                        }
+                        else
                         {
                             lastSelectedBeam = AdjustBeam(currentSelection, lastSelectedBeam);
+                            //                      ^-- Exception here (Temporary downgrade TD01)
                         }
                     }
                     else
@@ -179,8 +173,9 @@ namespace ONBOXAppl
                             firstColumn = doc.GetElement(sel.PickObject(ObjectType.Element, new ColumnSelectionFilter(), Properties.Messages.BeamsFromColumns_SelectFirstColumn)) as FamilyInstance;
                             secondColumn = doc.GetElement(sel.PickObject(ObjectType.Element, new ColumnSelectionFilter(), Properties.Messages.BeamsFromColumns_SelectSecondColumn)) as FamilyInstance;
                             createdBeam = CreateBeam(ref firstColumn, ref secondColumn);
-                            lastSelectedColumn = doc.GetElement(secondColumn.Id) as FamilyInstance; 
-                        }else
+                            lastSelectedColumn = doc.GetElement(secondColumn.Id) as FamilyInstance;
+                        }
+                        else    // Never get here because "Chain" checkbox is greyed out. (Temporary downgrade TD01)
                         {
                             firstColumn = doc.GetElement(lastSelectedColumn.Id) as FamilyInstance;
                             secondColumn = doc.GetElement(sel.PickObject(ObjectType.Element, new ColumnSelectionFilter(), Properties.Messages.BeamsFromColumns_SelectSecondColumn)) as FamilyInstance;
