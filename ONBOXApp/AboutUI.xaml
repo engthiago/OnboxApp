@@ -27,10 +27,21 @@
             <DockPanel>
                 <Label x:Name="lblVersion"
                        Content="{x:Static p:WindowLanguage.About_Version}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                </Grid>
                 <TextBlock x:Name="lblVersionInfo"
-                           Text="0.0.0.0"
+                    Text="0.0.0.0"
+                    MinWidth="120"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontWeight="Bold"  />
+                <TextBlock Text="Fork L-BIM-T-01"
                            MinWidth="120"
-                           HorizontalAlignment="Center"
+                           HorizontalAlignment="Left"
                            VerticalAlignment="Center"
                            FontWeight="Bold" />
             </DockPanel>

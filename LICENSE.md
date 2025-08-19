@@ -1,4 +1,35 @@
-  
+Disclaimer
+Last updated: August 19, 2025
+
+Definitions
+
+Company refers to 3D JSV LLC (DBA Let's BIM Together).
+Service refers to the Onbox Fork, a modified plugin for Autodesk Revit software, 
+based on the original Onbox app by Thiago Almeida.
+You means the individual or entity accessing or using the Service.
+
+Disclaimer
+
+This software is not affiliated with Autodesk Inc. or Autodesk Revit software. 
+This is a fork of the original Onbox app (Copyright (c) 2019 Thiago Almeida), 
+modified by the Company for educational and experimental purposes, including 
+support for newer Revit versions.
+
+The Service is provided free of charge under the MIT License (below). The 
+Company assumes no responsibility for glitches, bugs, or compatibility issues. 
+The Service is provided "as is," with no warranties. The Company is not liable 
+for any damages, losses, or issues arising from use of the Service. Users are 
+responsible for verifying functionality and ensuring they have the latest 
+version from www.LetsBIMtogether.com.
+
+Data Collection
+
+The Company does not collect any data from this Service.
+
+Contact
+
+Questions? Contact us via www.LetsBIMtogether.com/contact
+
 MIT License
 
 Copyright (c) 2019 Thiago Almeida
