@@ -1133,14 +1133,16 @@ namespace Utils
 #endif
         }
 
-
         public static void Ext_AddPoint(this SlabShapeEditor sse, XYZ p)
         {
 #if REVIT2025UP
+            // Find out why this is not hitting in 2026
+            //TaskDialog.Show("25+", "25+");
             sse.Enable();
             sse.AddPoints(new List<XYZ> { p });
 #else
-        sse.DrawPoint(p);
+            //TaskDialog.Show("24-", "24-");
+            sse.DrawPoint(p);
 #endif
         }
 

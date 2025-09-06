@@ -1,5 +1,5 @@
 # OnBoxApp 1.1.6.0 (Fork L-BIM-T-01)
-- [Click here to download the installation file.](https://github.com/LetsBIMtogether/OnboxApp/releases/download/v1.1.6.0-L-BIM-T-01/OnboxApp_Install_1160LBIMT01.zip)
+- [Click here to download the installation file. (Last updated September 9, 2025)](https://github.com/LetsBIMtogether/OnboxApp/releases/download/v1.1.6.0-L-BIM-T-01/OnboxApp_Install_1160LBIMT01.zip)
 ---
 ![](https://raw.githubusercontent.com/engthiago/OnboxApp/master/Ribbon.png)
 ## GitHub Fork Progress Narrative:
@@ -10,17 +10,22 @@
 - Converted .csproj to SDK style project:
 	- Can not get =< 2024 Debug One to work.
 
-- BeamsFromColumns.cs & BeamsFromColumnsUI.xaml:
+- Revit 2026+ TopoSolidSlopeCommand.cs & TopoSlopesUI.xaml:
+	- Doesn't work...
+ 	- (Slope Grading by Floor button)
+
+- Revit 2025+ BeamsFromColumns.cs & BeamsFromColumnsUI.xaml:
 	- Temporary downgrade TD01, only one beam at a time.
 	- Chain checkbox greyed out.
+ 	- (Beams From Clumns button)
 
 - Not Tested/Started:
 	- ColumnsFromDwg (Columns From CAD)
 	- RevitZip (Package Project)
-	- (Likely don't work in Revit 2025-26)
+	- (Likely don't work in Revit 2025+)
 
 - Other miscellaneous to do items:
-	- Clean up resources
+	- Consolidate duplicate resources
 	- VS MSBuild Debug & Clean 
 
 - This fork's repository:
@@ -35,7 +40,7 @@ https://github.com/engthiago/OnboxApp
 
 - Revit/CAD Tips & Tricks YouTube channel
 
-- More plugins for Revit software
+- Plugins & scripts for Revit software
 
 - Autodesk Appstore page
 

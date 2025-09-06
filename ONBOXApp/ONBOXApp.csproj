@@ -140,7 +140,14 @@
 		<PackageReference Include="Revit_All_Main_Versions_IFC_x64" Version="2025.*" Condition=" '$(RevitVersion)' == '2025' " PrivateAssets="All" />
 		<PackageReference Include="Revit_All_Main_Versions_IFC_x64" Version="2026.*" Condition=" '$(RevitVersion)' == '2026' " PrivateAssets="All" />
 	</ItemGroup>
-	
+
+	<!-- May not be hitting REVIT2026UP properly -->
+	<PropertyGroup Condition="'$(RevitVersion)' != '2019' AND '$(RevitVersion)' != '2020' AND '$(RevitVersion)' != '2021' AND '$(RevitVersion)' != '2022' AND '$(RevitVersion)' != '2023' AND '$(RevitVersion)' != '2024' AND '$(RevitVersion)' != '2025'">
+		<DefineConstants>$(DefineConstants);REVIT2026UP</DefineConstants>
+		<PreprocessorDefinitions>$(DefineConstants)</PreprocessorDefinitions>
+	</PropertyGroup>
+
+	<!-- May not be hitting REVIT2025UP properly -->
 	<PropertyGroup Condition="'$(RevitVersion)' != '2019' AND '$(RevitVersion)' != '2020' AND '$(RevitVersion)' != '2021' AND '$(RevitVersion)' != '2022' AND '$(RevitVersion)' != '2023' AND '$(RevitVersion)' != '2024'">
 		<DefineConstants>$(DefineConstants);REVIT2025UP</DefineConstants>
 		<PreprocessorDefinitions>$(DefineConstants)</PreprocessorDefinitions>
@@ -667,4 +674,5 @@
 		<Message Importance="high" Text="*** Running post-dispatch build for Revit 2025 ***" />
 		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=$(Configuration);TargetFramework=net8.0-windows;RevitVersion=2025" />
 	</Target>
+	
 </Project>
